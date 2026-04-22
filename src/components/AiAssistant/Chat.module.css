@@ -1,0 +1,292 @@
+.chatWrapper {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  direction: rtl;
+  font-family: sans-serif;
+}
+
+.hintBubble {
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 10px 16px;
+  border-radius: 18px 18px 0 18px;
+  font-size: 13px;
+  color: #1e293b;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  animation: bounce 2s infinite;
+}
+
+.mainToggleBtn {
+  background: linear-gradient(135deg, #00357b, #0050b3);
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  box-shadow: 0 10px 25px rgba(0, 53, 123, 0.3);
+  transition: transform 0.2s;
+}
+
+.mainToggleBtn:hover {
+  transform: scale(1.05);
+}
+
+.chatWindow {
+  position: fixed;
+  bottom: 95px;
+  right: 24px;
+  width: 400px;
+  max-width: calc(100vw - 48px);
+  height: 550px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  animation: slideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.header {
+  background: #00357b;
+  color: white;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.headerAvatar {
+  width: 35px;
+  height: 35px;
+  background: #de2626;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.messagesBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.messageRow {
+  display: flex;
+  width: 100%;
+}
+
+.userRow {
+  justify-content: flex-start;
+}
+
+.botRow {
+  display: flex;
+  justify-content: flex-end; /* عشان يرمي الرسالة للشمال عكس المستخدم */
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.userBubble {
+  background: #de2626;
+  color: white;
+  border-radius: 15px 15px 2px 15px;
+}
+
+.botBubble {
+  background: white;
+  color: #1e293b;
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px 18px 18px 4px; /* زاوية مختلفة عشان شكل الفقاعة */
+  font-size: 14px;
+  max-width: 85%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  line-height: 1.5;
+  position: relative;
+}
+
+.suggestions {
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: white;
+  border-top: 1px solid #f1f5f9;
+}
+
+.suggestionBtn {
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+
+  display: flex;
+}
+
+.suggestionBtn:hover {
+  border-color: #de2626;
+  color: #de2626;
+}
+
+.inputArea {
+  padding: 12px;
+  background: white;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  gap: 8px;
+}
+
+.inputField {
+  flex: 1;
+  border: 1px solid #e2e8f0;
+  color: #1e1f20;
+  padding: 8px 16px;
+  border-radius: 20px;
+  outline: none;
+}
+
+.sendBtn {
+  background: #de2626;
+  color: white;
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sendBtn:disabled {
+  background: #cbd5e1;
+}
+
+/* حاوية النقط */
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 15px;
+}
+
+/* شكل النقطة الواحدة */
+.dot {
+  width: 8px;
+  height: 8px;
+  background-color: #00357b; /* اللون الأزرق بتاعك */
+  border-radius: 50%;
+  display: inline-block;
+  animation: wave 1.3s infinite ease-in-out;
+  opacity: 0.4;
+}
+
+/* تأخير الحركة لكل نقطة عشان يعمل شكل الموجة */
+.dot:nth-child(2) {
+  animation-delay: -1.1s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: -0.9s;
+}
+
+/* الأنيميشن اللي بيعمل الحركة الفلوي */
+@keyframes wave {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-6px); /* بتطلع لفوق */
+    opacity: 1; /* بتبقى واضحة أكتر وهي طالعة */
+  }
+}
+
+.loadingBubble {
+  padding: 4px 6px; /* مساحة أصغر عشان تبقى لايقة على التلات نقط */
+  background: #f8fafc; /* لون أفتح شوية وقت اللودينج (اختياري) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 60px; /* أقل عرض عشان شكلها ميبقاش غريب */
+  min-height: 36px;
+}
+
+/* --- Chic Blur Overlay --- */
+.chatOverlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  /* Soft dark tint with blur */
+  background-color: rgba(15, 23, 42, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9998; /* Above page content but below chat window */
+  cursor: pointer;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}

@@ -1,0 +1,156 @@
+.mainWrapper {
+  position: relative;
+  min-height: calc(100vh - 80px);
+  padding: 40px 5%;
+}
+
+/* Logo Section */
+.logoSection {
+  padding: 48px 0 80px;
+  text-align: center;
+}
+
+.logoImg {
+  height: 160px;
+  width: auto;
+  display: inline-block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.05));
+}
+
+@media (min-width: 768px) {
+  .logoImg {
+    height: 192px;
+  }
+}
+
+.tagline {
+  margin-top: 24px;
+  font-size: 18px;
+  color: #475569;
+  font-weight: 300;
+  letter-spacing: 0.025em;
+}
+
+/* Features Grid */
+.featuresGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 80px;
+}
+
+@media (min-width: 768px) {
+  .featuresGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .featuresGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  position: relative;
+  background: white;
+  border-radius: 20px;
+  padding: 32px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  border: 1px solid #f1f5f9;
+}
+
+/* تعديل الشادو: شيلناه من اليمين وخليناه يرمي شمال وتحت بس */
+.cardHover {
+  transform: scale(1.05);
+  box-shadow: -15px 15px 30px -5px rgba(0, 0, 0, 0.12);
+  border-color: transparent;
+}
+
+.iconBox {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  margin-bottom: 20px;
+  transition: all 0.3s;
+}
+
+.cardTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.cardDesc {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.accentLine {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 4px;
+  transition: width 0.4s ease;
+}
+
+/* Info Section */
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding-bottom: 80px;
+}
+
+@media (min-width: 768px) {
+  .infoGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.tipsCard {
+  position: relative;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  border-radius: 24px;
+  padding: 32px;
+  color: white;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.helpCard {
+  background: white;
+  border-radius: 24px;
+  padding: 32px;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+
+.listItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.itemIcon {
+  color: #de2626; /* اللون الموتورزي بتاعنا */
+  margin-top: 4px;
+  flex-shrink: 0;
+}

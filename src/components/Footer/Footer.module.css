@@ -1,0 +1,134 @@
+.main {
+  position: relative;
+  background: linear-gradient(
+    to bottom,
+    #0f172a,
+    #000000
+  ); /* من slate-900 إلى black */
+  color: #ffffff;
+  padding: 64px 5%; /* py-16 */
+  border-top: 1px solid rgba(255, 255, 255, 0.1); /* border-white/10 */
+  overflow: hidden;
+}
+
+/* Decorative Background Elements */
+.bgOverlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bgCircle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 24rem; /* w-96 */
+  height: 24rem; /* h-96 */
+  background-color: rgba(230, 57, 70, 0.05); /* bg-[#e63946]/5 */
+  border-radius: 9999px;
+  filter: blur(64px); /* blur-3xl */
+}
+
+/* Layout Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px; /* px-4 */
+  position: relative;
+  z-index: 10;
+}
+
+/* Header Section */
+.headerSection {
+  text-align: center;
+  margin-bottom: 48px; /* mb-12 */
+}
+
+.logoImg {
+  height: 80px; /* h-20 */
+  width: auto;
+  margin: 0 auto 30px auto; /* mx-auto mb-4 */
+}
+
+.description {
+  color: #cbd5e1; /* text-slate-300 */
+  font-size: 14px;
+  line-height: 1.625;
+  max-width: 42rem; /* max-w-2xl */
+  margin: 0 auto;
+}
+
+/* Grid System */
+.footerContainer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-bottom: 48px;
+}
+
+.footerCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.footerTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff; /* تم التعديل للأبيض ليتناسب مع الخلفية السوداء */
+  margin-bottom: 24px;
+}
+
+.footerList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footerList li {
+  margin-bottom: 12px;
+}
+
+.footerLink {
+  text-decoration: none;
+  color: #94a3b8;
+  font-size: 15px;
+  transition: all 0.2s ease-in-out;
+  display: inline-block;
+}
+
+.footerLink:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+/* Copyright Section */
+.copyrightSection {
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 24px;
+}
+
+.copyrightText {
+  color: #94a3b8; /* text-slate-400 */
+  font-size: 14px;
+}
+
+/* --- Responsive Design --- */
+
+@media (max-width: 992px) {
+  .footerContainer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .footerContainer {
+    grid-template-columns: 1fr;
+    /* text-align: center; */
+  }
+
+  .headerSection {
+    padding: 0 10px;
+  }
+}
