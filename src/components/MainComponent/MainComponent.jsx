@@ -9,6 +9,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { useState } from "react";
+import Link from "next/link";
 
 export default function MainComponent() {
   const [hoveredCard, setHoveredCard] = useState(null);
@@ -18,11 +19,13 @@ export default function MainComponent() {
       icon: <Car className="w-7 h-7" />,
       title: "شراء سيارة",
       description: "تصفح آلاف السيارات المعروضة بأفضل الأسعار ومواصفات مفصلة",
+      link: "https://motorssooq.com/en",
       color: "linear-gradient(135deg, #DE2626, #ff4d4d)", // استخدمنا اللون بتاعك هنا
     },
     {
       icon: <ShoppingCart className="w-7 h-7" />,
       title: "بيع سيارة",
+      link: "https://motorssooq.com/en/add-ad",
       description: "أنشئ إعلانك في دقائق وابدأ في استقبال العروض فوراً",
       color: "linear-gradient(135deg, #00357B, #00a4ff)", // والأزرق كمان
     },
@@ -30,6 +33,7 @@ export default function MainComponent() {
       icon: <TrendingUp className="w-7 h-7" />,
       title: "مقارنة الأسعار",
       description: "قارن بين السيارات وخذ قرار شراء مدروس",
+      link: "https://motorssooq.com/en",
       color: "linear-gradient(135deg, #f59e0b, #fbbf24)",
     },
   ];
@@ -49,31 +53,36 @@ export default function MainComponent() {
       {/* Features Grid */}
       <div className={classes.featuresGrid}>
         {features.map((feature, idx) => (
-          <div
-            key={idx}
-            onMouseEnter={() => setHoveredCard(idx)}
-            onMouseLeave={() => setHoveredCard(null)}
+          <Link
+            href={feature.link}
+            target="_blank"
             className={`${classes.card} ${hoveredCard === idx ? classes.cardHover : ""}`}
           >
             <div
-              className={classes.iconBox}
-              style={{ background: feature.color }}
+              key={idx}
+              onMouseEnter={() => setHoveredCard(idx)}
+              onMouseLeave={() => setHoveredCard(null)}
             >
-              {feature.icon}
+              <div
+                className={classes.iconBox}
+                style={{ background: feature.color }}
+              >
+                {feature.icon}
+              </div>
+
+              <h3 className={classes.cardTitle}>{feature.title}</h3>
+              <p className={classes.cardDesc}>{feature.description}</p>
+
+              {/* Accent Line */}
+              <div
+                className={classes.accentLine}
+                style={{
+                  background: feature.color,
+                  width: hoveredCard === idx ? "100%" : "0",
+                }}
+              />
             </div>
-
-            <h3 className={classes.cardTitle}>{feature.title}</h3>
-            <p className={classes.cardDesc}>{feature.description}</p>
-
-            {/* Accent Line */}
-            <div
-              className={classes.accentLine}
-              style={{
-                background: feature.color,
-                width: hoveredCard === idx ? "100%" : "0",
-              }}
-            />
-          </div>
+          </Link>
         ))}
       </div>
 

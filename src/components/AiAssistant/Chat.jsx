@@ -135,6 +135,10 @@ export default function Chat() {
                   <div style={{ fontWeight: "bold", fontSize: "14px" }}>
                     مساعد MOTORS
                   </div>
+                  // * link to separated bot
+                  {/* <Link href="/bot">
+                    <p>sad</p>
+                  </Link> */}
                   <div style={{ fontSize: "11px", color: "#4ade80" }}>
                     ● متصل الآن
                   </div>
